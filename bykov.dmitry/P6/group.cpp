@@ -1,7 +1,6 @@
 #include "group.hpp"
 #include <cstddef>
 #include <base-types.hpp>
-#include <algorithm>
 #include <cmath>
 #include <stdexcept>
 #include <geometry.hpp>
@@ -40,10 +39,7 @@ void bykov::Group::move(double dx, double dy)
 {
   for (std::size_t i = 0; i < size(); ++i)
   {
-    if (std::find(data(), data() + i, data()[i]) == data() + i)
-    {
-      get(i).move(dx, dy);
-    }
+    get(i).move(dx, dy);
   }
 }
 
